@@ -1,0 +1,8 @@
+{
+  "name": "台股 AI 交易助手 Pro",
+  "description": "整合盤中即時量價當沖監控、隔日多空方向預測、中長線波段目標、類群輪動大戶預警、套牢拯救診斷及每日勝率回測中心之全方位台股決策系統",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

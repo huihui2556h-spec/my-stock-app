@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny all access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
+    }
+
+    // User private profile
+    match /users/{userId} {
+      allow get, create, update, delete: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+    }
+
+    // User personal custom watchlist and holding diagnostic costs
+    match /users/{userId}/watchlist/{stockId} {
+      allow list: if isOwner(userId) && isValidId(userId);
+      allow get, create, update, delete: if isOwner(userId) && isValidId(userId) && isValidId(stockId);
+    }
+  }
+}

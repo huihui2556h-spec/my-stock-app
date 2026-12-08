@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and authentication status",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar URL of the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of user creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of user last update"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "User custom watchlist stock item with personal holding costs and targets",
+      "type": "object",
+      "properties": {
+        "stockId": {
+          "type": "string",
+          "description": "Taiwan stock ticker code (e.g. 2330, 6456)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Company name (e.g. 台積電, GIS-KY)"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Market symbol (e.g. 2330.TW)"
+        },
+        "sector": {
+          "type": "string",
+          "description": "Industry sector"
+        },
+        "costPrice": {
+          "type": "number",
+          "description": "Purchase cost per share in TWD"
+        },
+        "shares": {
+          "type": "number",
+          "description": "Holding quantity in lots (張, 1張=1000股)"
+        },
+        "targetPrice": {
+          "type": "number",
+          "description": "Target take-profit price"
+        },
+        "notes": {
+          "type": "string",
+          "description": "User custom notes for this stock"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this watchlist item"
+        },
+        "addedAt": {
+          "type": "string",
+          "description": "Date or timestamp added"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of last update"
+        }
+      },
+      "required": ["stockId", "name", "symbol", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private profile document for each authenticated user"
+    },
+    "/users/{userId}/watchlist/{stockId}": {
+      "schema": "WatchlistItem",
+      "description": "Private collection of custom watchlist stocks and holding costs for each user"
+    }
+  }
+}

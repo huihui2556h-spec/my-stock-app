@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-TW" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💹</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>台股 AI 交易助手 Pro</title>
+    <meta name="description" content="整合盤中即時量價當沖監控、隔日多空方向預測、中長線波段目標、類群輪動大戶預警、套牢拯救診斷及每日勝率回測中心之全方位台股決策系統" />
+    <meta property="og:title" content="台股 AI 交易助手 Pro" />
+    <meta property="og:description" content="整合盤中即時量價當沖監控、隔日多空方向預測、中長線波段目標、類群輪動大戶預警、套牢拯救診斷及每日勝率回測中心之全方位台股決策系統" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="台股AI戰情" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-indigo-500 selection:text-white">
+    <div id="root"></div>
+    <script>
+      // Clear any service workers inside preview iframe to prevent blank screens
+      if ('serviceWorker' in navigator && (window.self !== window.top || window.location.hostname.includes('run.app'))) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
+        }).catch(function() {});
+        if ('caches' in window) {
+          caches.keys().then(function(names) {
+            for (var j = 0; j < names.length; j++) { caches.delete(names[j]); }
+          }).catch(function() {});
+        }
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
